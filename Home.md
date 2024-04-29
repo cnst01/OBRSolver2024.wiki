@@ -19,13 +19,21 @@ Dentro da estrutura criada estão incluidos:
 ### Proportional Align
 Buscando fazer rastreio suave, mantendo o robô estável enquanto faz um trajeto mais retilínio, ou com curvas mais abertas, o proportional align como o nome sugere, utiliza a proporção da refração do sensor para gerir os motores.
 
-![proportional-align](https://github.com/cnst01/OBRSolver2024/assets/47807955/5033c180-2ce2-48d7-8275-dc41e3ad969b)
+<img width="461" alt="image" src="https://github.com/cnst01/OBRSolver2024/assets/47807955/95b8e479-d7e4-40ba-9089-f4401daafe76">
 
 ### Axis Correction
 Com o intuito de resolver curvas acentuadas e garantir que o robô permaneça dentro do caminho, o Axis Correction tem a responsabilidade de utilizar do rastreio da linha de modo robusto. Dividindo entre o período de Corner e Suave, o Corner responsável por resolver as curvas e sair da zona mais hostil, enquanto o Suave tem a missão de recompor o alinhamento do robô novamente.
 
 
-![Axis_Correction](https://github.com/cnst01/OBRSolver2024/assets/47807955/722bc852-849e-4aba-85b6-f9cce646b91b)
+<img width="393" alt="image" src="https://github.com/cnst01/OBRSolver2024/assets/47807955/4652b606-8500-49e9-b414-fed7f3a9cc12">
 
 
+### Intersection Solver
+Na prova da OBR, existem além de linhas a seguir, intersecções a se resolver, para isso estão dispostas na arena quadrados verdes, que apontam a direção para qual o robô deve seguir. Para resolver essa tarefa fizemos uma função, seguindo a lógica proposta nesse diagrama.
 
+<img width="292" alt="image" src="https://github.com/cnst01/OBRSolver2024/assets/47807955/e7bdcff8-7a3e-4463-bda9-c2bf82e945d1">
+
+### Recovery Task
+Como última alternativa, caso aconteçam inúmeros erros e o robô perca a linha de vez, criamos uma função que tenta utilizar os movimentos anteriores do robô, assim como previsões de possibilidades para tentar coloca-lo de volta no trajeto.
+
+<img width="640" alt="image" src="https://github.com/cnst01/OBRSolver2024/assets/47807955/d9298cca-aaa3-4fa8-9925-b6c2abd5452a">
